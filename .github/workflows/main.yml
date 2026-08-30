@@ -1,0 +1,30 @@
+name: Windows Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Show system info
+        shell: powershell
+        run: |
+          Write-Host "=== OS ==="
+          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsArchitecture
+
+          Write-Host "=== CPU ==="
+          Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
+
+          Write-Host "=== RAM ==="
+          Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory
+
+          Write-Host "=== Disk ==="
+          Get-PSDrive C
+
+      - name: Keep alive briefly
+        shell: powershell
+        run: |
+          Write-Host "Runner is alive."
+          Start-Sleep -Seconds 60
